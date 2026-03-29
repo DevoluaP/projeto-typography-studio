@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Typography Studio</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="toolbar">
+      <div class="toolbar-logo">TYPE STUDIO</div>
+      <div class="toolbar-sep"></div>
+      <div class="tb-group">
+        <div class="tb-label">Font</div>
+        <select class="tb-select" id="fontFamily" onchange="updatePreview()">
+          <option value="Georgia,serif">Georgia (Serif)</option>
+          <option value="'Playfair Display',Georgia,serif">
+            Playfair Display
+          </option>
+          <option value="'DM Sans',sans-serif" selected>DM Sans</option>
+          <option value="'Roboto',sans-serif">Roboto</option>
+          <option value="'Merriweather',Georgia,serif">Merriweather</option>
+          <option value="monospace">Monospace</option>
+        </select>
+      </div>
+      <div class="toolbar-sep"></div>
+      <div class="tb-group">
+        <div class="tb-label">Base Size</div>
+        <input
+          class="tb-range"
+          type="range"
+          id="baseSize"
+          min="12"
+          max="24"
+          value="16"
+          oninput="updatePreview()"
+        />
+        <div class="tb-val" id="baseSizeVal">16px</div>
+      </div>
+      <div class="toolbar-sep"></div>
+      <div class="tb-group">
+        <div class="tb-label">Scale Ratio</div>
+        <select class="tb-select" id="scaleRatio" onchange="updatePreview()">
+          <option value="1.125">Major Second (1.125)</option>
+          <option value="1.200">Minor Third (1.200)</option>
+          <option value="1.250" selected>Major Third (1.250)</option>
+          <option value="1.333">Perfect Fourth (1.333)</option>
+          <option value="1.414">Augmented Fourth (1.414)</option>
+          <option value="1.500">Perfect Fifth (1.500)</option>
+          <option value="1.618">Golden Ratio (1.618)</option>
+        </select>
+      </div>
+      <div class="toolbar-sep"></div>
+      <div class="tb-group">
+        <div class="tb-label">Line Height</div>
+        <input
+          class="tb-range"
+          type="range"
+          id="lineHeight"
+          min="100"
+          max="200"
+          value="150"
+          oninput="updatePreview()"
+        />
+        <div class="tb-val" id="lineHeightVal">1.5</div>
+      </div>
+      <div class="toolbar-sep"></div>
+      <div class="tb-group">
+        <div class="tb-label">Letter Spacing</div>
+        <input
+          class="tb-range"
+          type="range"
+          id="letterSpacing"
+          min="-50"
+          max="200"
+          value="0"
+          oninput="updatePreview()"
+        />
+        <div class="tb-val" id="lsVal">0em</div>
+      </div>
+    </div>
+
+    <div class="viewport-bar">
+      <div class="vp-label">Viewport</div>
+      <div class="vp-sizes">
+        <button class="vp-btn" onclick="setVp(this, 375)">Mobile</button>
+        <button class="vp-btn" onclick="setVp(this, 768)">Tablet</button>
+        <button class="vp-btn active" onclick="setVp(this, 1280)">
+          Desktop
+        </button>
+        <button class="vp-btn" onclick="setVp(this, '100%')">Full</button>
+      </div>
+      <div class="vp-custom">
+        Custom:
+        <input
+          class="vp-range"
+          type="range"
+          id="vpRange"
+          min="320"
+          max="1600"
+          value="1280"
+          oninput="setVp(null, this.value)"
+        /><span class="vp-px" id="vpPx">1280px</span>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="preview-area" id="previewArea">
+        <div class="preview-frame" id="previewFrame" style="width: 1280px">
+          <div class="preview-content" id="previewContent"></div>
+        </div>
+      </div>
+      <div class="code-panel">
+        <div class="cp-section">
+          <div class="cp-title">Type Scale</div>
+          <div class="scale-vis" id="scaleVis"></div>
+        </div>
+        <div class="cp-section">
+          <div class="cp-title">Fluid Clamp Formula</div>
+          <div class="formula-display" id="formulaDisplay"></div>
+          <div
+            style="
+              font-size: 10px;
+              color: rgba(255, 255, 255, 0.25);
+              font-family: &quot;JetBrains Mono&quot;, monospace;
+              line-height: 1.6;
+            "
+          >
+            Min viewport: 320px<br />Max viewport: 1440px
+          </div>
+        </div>
+        <div class="cp-section">
+          <div class="cp-title">CSS Variables</div>
+          <div class="cp-code" id="cssVarsOutput"></div>
+          <button class="cp-copy" onclick="copyCSS()">
+            Copy CSS Variables
+          </button>
+        </div>
+        <div class="cp-section">
+          <div class="cp-title">Font Pairings</div>
+          <div class="pairing-btns" id="pairingBtns"></div>
+        </div>
+        <div class="cp-section">
+          <div class="cp-title">Current Settings</div>
+          <div class="pair-meta" id="settingsMeta"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
